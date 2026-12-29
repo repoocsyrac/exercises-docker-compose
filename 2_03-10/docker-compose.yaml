@@ -1,16 +1,10 @@
 services:
   frontend:
-    image: frontend
-    build:
-      context: ../example-app/frontend
-      dockerfile: Dockerfile
+    image: syracccc/frontend
     ports:
       - "5001:5001"
 
   backend:
-    image: backend
-    build:
-      context: ../example-app/backend
-      dockerfile: Dockerfile
+    image: syracccc/backend
     ports:
       - "8080:8080"
