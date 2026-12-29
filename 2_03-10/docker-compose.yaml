@@ -1,0 +1,16 @@
+services:
+  frontend:
+    image: frontend
+    build:
+      context: ../example-app/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+
+  backend:
+    image: backend
+    build:
+      context: ../example-app/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
