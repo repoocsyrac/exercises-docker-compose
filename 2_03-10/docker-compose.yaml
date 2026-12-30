@@ -3,6 +3,8 @@ services:
     image: syracccc/frontend
     ports:
       - "5001:5001"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8000/api/
 
   backend:
     image: syracccc/backend
@@ -13,6 +15,7 @@ services:
       - POSTGRES_PASSWORD=password
       - POSTGRES_USER=postgres
       - POSTGRES_DATABASE=postgres
+      - REQUEST_ORIGIN=http://localhost:8000
     ports:
       - "8080:8080"
     depends_on:
@@ -35,5 +38,8 @@ services:
       - "8000:80"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - frontend
+      - backend
 
     
