@@ -22,7 +22,7 @@ services:
     image: redis
   
   db: 
-    image: postgres
+    image: postgres:18
     restart: unless-stopped
     environment:
       - POSTGRES_PASSWORD=password
